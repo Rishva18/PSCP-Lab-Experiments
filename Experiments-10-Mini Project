@@ -1,0 +1,108 @@
+#include <stdio.h>
+int main()
+{
+ int choice, quantity;
+ int itemCount = 0;
+ float price, amount, total = 0;
+ float discount = 0, finalAmount;
+ printf("====================================\n");
+ printf(" MARKET SHOPPING BILL\n");
+ printf("====================================\n");
+ printf("\nITEM MENU\n");
+ printf("1. Rice - Rs. 60 per kg\n");
+ printf("2. Sugar - Rs. 45 per kg\n");
+ printf("3. Milk - Rs. 30 per litre\n");
+ printf("4. Soap - Rs. 25 per piece\n");
+ printf("0. Finish shopping\n");
+ while (1)
+ {
+ printf("\nEnter item number: ");
+ scanf("%d", &choice);
+ if (choice == 0)
+ {
+ break;
+ }
+ if (choice == 1)
+ {
+ price = 60;
+ }
+ else if (choice == 2)
+ {
+ price = 45;
+ }
+ else if (choice == 3)
+ {
+ price = 30;
+ }
+ else if (choice == 4)
+ {
+ price = 25;
+ }
+ else
+ {
+ printf("Invalid item number. Try again.\n");
+ continue; }
+ printf("Enter quantity: ");
+ scanf("%d", &quantity);
+ if (quantity <= 0)
+ {
+ printf("Quantity must be greater than zero.\n");
+ continue;
+ }
+ amount = price * quantity;
+ total = total + amount;
+ itemCount = itemCount + quantity;
+ printf("Item amount: Rs. %.2f\n", amount);
+ printf("Current total: Rs. %.2f\n", total);
+ }
+ if (itemCount == 0)
+ {
+ printf("\nNo items were purchased.\n");
+ return 0;
+ }
+ if (total >= 1000)
+ {
+ discount = total * 0.10;
+ }
+ else if (total >= 500)
+ {
+ discount = total * 0.05;
+ }
+ finalAmount = total - discount;
+ printf("\n========== FINAL BILL ==========\n");
+ printf("Total quantity : %d\n", itemCount);
+ printf("Subtotal : Rs. %.2f\n", total);
+ printf("Discount : Rs. %.2f\n", discount);
+ printf("Amount to pay : Rs. %.2f\n", finalAmount);
+ printf("Thank you for shopping!\n");
+ printf("================================\n");
+ return 0;
+} ====================================
+ MARKET SHOPPING BILL
+====================================
+ITEM MENU
+1. Rice - Rs. 60 per kg
+2. Sugar - Rs. 45 per kg
+3. Milk - Rs. 30 per litre
+4. Soap - Rs. 25 per piece
+0. Finish shopping
+Enter item number: 1
+Enter quantity: 2
+Item amount: Rs. 120.00
+Current total: Rs. 120.00
+Enter item number: 2
+Enter quantity: 2
+Item amount: Rs. 90.00
+Current total: Rs. 210.00
+Enter item number: 3
+Enter quantity: 1
+Item amount: Rs. 30.00
+Current total: Rs. 240.00
+Enter item number: 0
+========== FINAL BILL ==========
+Total quantity : 5
+Subtotal : Rs. 240.00
+Discount : Rs. 0.00
+Amount to pay : Rs. 240.00
+Thank you for shopping!
+================================
